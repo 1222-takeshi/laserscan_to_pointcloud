@@ -44,3 +44,16 @@ build without them, add `--cmake-args -DBUILD_TESTING=OFF`.
 ``` sh
 ros2 launch laser_to_pointcloud laser_to_pointcloud_launch.xml
 ```
+
+The launch file takes two arguments:
+
+| Argument | Default |
+|---|---|
+| `input_scan_topic` | `/scan` |
+| `output_pointcloud_topic` | `/pointcloud` |
+
+For example:
+
+``` sh
+ros2 launch laser_to_pointcloud laser_to_pointcloud_launch.xml input_scan_topic:=/front/scan
+```
