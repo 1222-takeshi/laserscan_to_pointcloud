@@ -12,21 +12,33 @@ Ubuntu 22.04 / ROS 2 Humble
 The dependencies declared in `package.xml` are:
 
 - `ament_cmake_auto` (build tool)
-- `ament_cmake`
+- `ament_cmake` (build only)
 - `libpcl-all-dev`
 - `pcl_conversions`
 - `pcl_msgs`
 - `pcl_ros`
 - `rclcpp`
 - `sensor_msgs`
+- `ament_lint_auto` (test only)
 
 ## Build
-Place this package in the `src` directory of a ROS 2 workspace and build it with colcon:
+The repository is named `laserscan_to_pointcloud`; the package inside it is
+`laser_to_pointcloud`. Clone it into the `src` directory of a ROS 2 workspace,
+install the dependencies, and build from the workspace root:
 
 ``` sh
+source /opt/ros/humble/setup.bash
+mkdir -p ~/ros2_ws/src
+cd ~/ros2_ws/src
+git clone https://github.com/1222-takeshi/laserscan_to_pointcloud.git
+cd ~/ros2_ws
+rosdep install --from-paths src --ignore-src -y
 colcon build --packages-select laser_to_pointcloud
 source install/setup.bash
 ```
+
+`colcon build` builds the tests by default, which needs `ament_lint_auto`. To
+build without them, add `--cmake-args -DBUILD_TESTING=OFF`.
 
 ## How to Run
 ``` sh
