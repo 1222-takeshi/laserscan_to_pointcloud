@@ -21,10 +21,17 @@ The dependencies declared in `package.xml` are:
 - `sensor_msgs`
 - `ament_lint_auto` (test only)
 
+`libpcl-all-dev` is a rosdep key, not an apt package name. On Ubuntu, rosdep installs it as `libpcl-dev`.
+
 ## Build
 The repository is named `laserscan_to_pointcloud`; the package inside it is
 `laser_to_pointcloud`. Clone it into the `src` directory of a ROS 2 workspace,
-install the dependencies, and build from the workspace root:
+install the dependencies, and build from the workspace root.
+
+These steps assume that ROS 2 Humble is installed under `/opt/ros/humble`, together with
+the development tools from the official install guide (`sudo apt install ros-dev-tools`).
+If `rosdep` has not been set up on this machine yet, run `sudo rosdep init` and
+`rosdep update` once before `rosdep install`.
 
 ``` sh
 source /opt/ros/humble/setup.bash
